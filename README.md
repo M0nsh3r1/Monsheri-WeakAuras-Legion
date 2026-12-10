@@ -1,13 +1,17 @@
 # Monsheri WeakAuras (Legion 7.3.5)
 
-WeakAuras for WoW Legion 7.3.5, mostly for Windwalker Monk. Each aura is an import string in the `weakauras` folder. Made for WeakAuras 2.x on the 7.3.5 client, ElvUI optional.
+WeakAuras for WoW Legion 7.3.5. Each aura is an import string in a text file. Made for WeakAuras 2.x on the 7.3.5 client (tested on WeakAuras 2.16.3), ElvUI optional.
 
-| Aura | File | Version | What it does |
-| --- | --- | --- | --- |
-| Incoming Damage | `IncomingDamage.txt` | 1.0.2 | Live log of damage and healing taken |
-| Monk Mobility | `MonkMobility.txt` | 1.0.4 | Roll, Chi Torpedo, Tiger's Lust, Flying Serpent Kick, Detox, Provoke, Transcendence |
-| Monk Control | `MonkControl.txt` | 1.0.0 | Kick and crowd control icons, Touch of Karma, Touch of Death glow |
-| Gear Bar | `GearBar.txt` | 1.0.2 | Talents, gear, equipment set and artifact in one row |
+## What is where
+
+| Folder | Aura | File | Version | What it does |
+| --- | --- | --- | --- | --- |
+| `general/` | Incoming Damage | `IncomingDamage.txt` | 1.0.2 | Live log of damage and healing taken |
+| `general/` | Gear Bar | `GearBar.txt` | 1.0.2 | Talents, gear, equipment set and artifact in one row |
+| `monk/` | Monk Mobility | `MonkMobility.txt` | 1.0.4 | Roll, Chi Torpedo, Tiger's Lust, Flying Serpent Kick, Detox, Provoke, Transcendence |
+| `monk/` | Monk Control | `MonkControl.txt` | 1.0.0 | Kick and crowd control icons, Touch of Karma, Touch of Death glow |
+
+`general/` works for any class, `monk/` is for Windwalker Monk.
 
 ## How to import
 1. Open the file and copy the whole text (it starts with `!`).
@@ -15,7 +19,13 @@ WeakAuras for WoW Legion 7.3.5, mostly for Windwalker Monk. Each aura is an impo
 3. WeakAuras may warn about "outdated triggers" when importing; it converts them itself, this is normal.
 4. If you had an older version of the same aura, delete it first so no old copy keeps running.
 
-## Incoming Damage
+## WeakAuras for the 7.3.5 client
+The auras were made and tested on WeakAuras 2.16.3 adapted for the 7.3.5 client. A copy of that build is attached to the Releases page of this repository (it is the official WeakAuras code, GPL-2.0, by the WeakAuras Team).
+
+## Incoming Damage (`general/IncomingDamage.txt`)
+
+![Incoming Damage](docs/screenshots/incoming-damage.png)
+
 A live log of damage and healing taken by your character. Port of "Incoming Damage Scrolling Text" (Dragonflight) to Legion 7.3.5, with incoming healing added. Original WeakAura: wago.io/gw1vFY36o
 
 - Spell icon on the left; a bar with the health left after the hit and a segment in the damage school color showing the hit (ElvUI bar texture if ElvUI is loaded).
@@ -27,7 +37,10 @@ A live log of damage and healing taken by your character. Port of "Incoming Dama
 - `TEST` button under the list: left click shows a demo, right click also shows the death freeze. Set `SHOWTEST = false` at the top of the Init Action to hide it.
 - Settings at the top of the Init Action: `ROWS`, `LIFE`, `FADE`, `MERGE`, `BARW`. Damage absorbed by shields is not shown.
 
-## Monk Mobility
+## Monk Mobility (`monk/MonkMobility.txt`)
+
+![Monk Mobility](docs/screenshots/monk-mobility.png)
+
 Mobility cooldown icons: colored icon with a yellow timer only while on cooldown (`1m`, `2m` from 60 seconds), blue cooldown shading and a short flash when ready.
 - Roll and Chi Torpedo share a slot (Chi Torpedo only if you know it); charges are the number on the icon, bottom right.
 - Tiger's Lust: your buff on any unit, then its cooldown.
@@ -35,14 +48,20 @@ Mobility cooldown icons: colored icon with a yellow timer only while on cooldown
 - Detox, Provoke.
 - Transcendence and Transfer share one slot: Transfer when the statue exists, Transcendence in combat when it does not.
 
-## Monk Control
+## Monk Control (`monk/MonkControl.txt`)
+
+![Monk Control](docs/screenshots/monk-control.png)
+
 In combat all icons are shown, out of combat only those on cooldown.
 - Spear Hand Strike, Arcane Torrent (blood elf), Paralysis, Leg Sweep.
 - Disable: the root timer in red while the target is rooted, then the slow timer in yellow until it ends.
 - Touch of Karma: buff timer first, then the cooldown.
 - Touch of Death helper (no icon): glows the action button `ElvUI_Bar6Button8` in combat while the spell is ready; out of combat it blinks for 2.5 seconds when the cooldown comes back. If your Touch of Death sits on another bar, change the button name in the glow action of that aura.
 
-## Gear Bar
+## Gear Bar (`general/GearBar.txt`)
+
+![Gear Bar](docs/screenshots/gear-bar.png)
+
 One row showing your talents, equipment and artifact.
 - Selected talents, one per tier.
 - Equipped legendaries and trinkets with item level above each (colored by quality, upgrades included).
